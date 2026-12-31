@@ -434,30 +434,14 @@ vC=mix(vec3(1.0,0.82,0.52),vec3(0.82,0.68,1.0),fract(aPhase*3.7));}`;
   }
   const MAX=1050,parts=[];
   const U=(p,n)=>gl.getUniformLocation(p,n),A=(p,n)=>gl.getAttribLocation(p,n);
-  let W=1,H=1,dpr=1,aspect=1,raf=0,t0=performance.now(),prev=t0,mx=0,my=0,tmx=0,tmy=0,enabled=!0,lastSpark=0,petalUntil=0,slow=0,lowQ=!1;
+  let W=1,H=1,dpr=1,aspect=1,raf=0,t0=performance.now(),prev=t0,mx=0,my=0,tmx=0,tmy=0,enabled=!0,petalUntil=0,slow=0,lowQ=!1;
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const resize=()=>{dpr=Math.min(window.devicePixelRatio||1,1.5);W=Math.max(1,window.innerWidth);H=Math.max(1,window.innerHeight);
     cv.width=Math.floor(W*dpr);cv.height=Math.floor(H*dpr);aspect=W/H;gl.viewport(0,0,cv.width,cv.height);
     fx.width=Math.floor(W*dpr);fx.height=Math.floor(H*dpr);fc.setTransform(dpr,0,0,dpr,0,0)};
   resize();
   window.addEventListener("resize",resize,{passive:true});
-  let gx=W/2,gy=H/2,tgx=W/2,tgy=H/2,trail=[],taps=[];
-  const fine=window.matchMedia("(pointer:fine)").matches;
-  window.addEventListener("pointermove",e=>{tmx=(e.clientX/W-.5)*2;tmy=(e.clientY/H-.5)*2;tgx=e.clientX;tgy=e.clientY},{passive:true});
-  const royalShower=()=>{
-    if(!enabled||reduce)return;
-    portal(W/2,H*.42);
-    setTimeout(()=>burst(W*.28,H*.36,340,72),260);
-    setTimeout(()=>burst(W*.72,H*.36,42,72),520);
-    petals();
-  };
-  window.addEventListener("keydown",e=>{
-    if(e.key==="d"||e.key==="D"){const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;royalShower()}
-  });
-  window.addEventListener("pointerdown",e=>{
-    const now=performance.now();taps.push(now);taps=taps.filter(v=>now-v<700);
-    if(taps.length>=3){taps=[];royalShower()}
-  },{passive:true});
+  window.addEventListener("pointermove",e=>{tmx=(e.clientX/W-.5)*2;tmy=(e.clientY/H-.5)*2},{passive:true});
   const hue=h=>{h=((h%360)+360)%360;const c=.92,x=c*(1-Math.abs((h/60)%2-1)),m=.2;
     let r=0,g=0,b=0;if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}
     else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}return[r+m,g+m,b+m]};
@@ -487,11 +471,6 @@ vC=mix(vec3(1.0,0.82,0.52),vec3(0.82,0.68,1.0),fract(aPhase*3.7));}`;
     petalUntil=performance.now()+5200;
   };
   const petals=()=>{if(!enabled||reduce)return;petalUntil=performance.now()+14000};
-  window.addEventListener("pointerdown",e=>{
-    if(!enabled||reduce||performance.now()-lastSpark<130)return;lastSpark=performance.now();
-    if(e.target&&e.target.closest&&e.target.closest("button,a,canvas"))return;
-    burst(e.clientX,e.clientY,38,lowQ?7:12);
-  },{passive:true});
   gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
   const bind=(p,name,size,buf)=>{const l=A(p,name);if(l<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,buf);
     gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,!1,0,0)};
@@ -530,16 +509,6 @@ vC=mix(vec3(1.0,0.82,0.52),vec3(0.82,0.68,1.0),fract(aPhase*3.7));}`;
     }
     const n=parts.length;
     fc.clearRect(0,0,W,H);
-    if(fine&&!lowQ&&!reduce&&enabled){
-      gx+=(tgx-gx)*.18;gy+=(tgy-gy)*.18;
-      trail.unshift([gx,gy]);if(trail.length>7)trail.pop();
-      fc.globalCompositeOperation="lighter";
-      for(let i=trail.length-1;i>=0;i--){
-        const s=(i===0?96:52-i*5),a=(i===0?.17:.05*(1-i/trail.length));
-        fc.globalAlpha=a;fc.drawImage(sprites[i===0?0:4],trail[i][0]-s/2,trail[i][1]-s/2,s,s);
-      }
-      fc.globalAlpha=1;
-    }
     if(n){
       const yaw=t*.1,cy=Math.cos(yaw),sy=Math.sin(yaw);
       fc.globalCompositeOperation="lighter";
@@ -559,7 +528,7 @@ vC=mix(vec3(1.0,0.82,0.52),vec3(0.82,0.68,1.0),fract(aPhase*3.7));}`;
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!raf&&enabled&&!reduce)raf=requestAnimationFrame(frame)});
   if(!reduce)raf=requestAnimationFrame(frame);
   const api={
-    burst,portal,petals,royalShower,
+    burst,portal,petals,
     setEnabled(v){enabled=!!v;cv.style.display=enabled?"":"none";fx.style.display=enabled?"":"none";
       if(enabled&&!raf&&!reduce)raf=requestAnimationFrame(frame);if(!enabled&&raf){cancelAnimationFrame(raf);raf=0}},
     destroy(){if(raf)cancelAnimationFrame(raf)}
@@ -680,7 +649,6 @@ function qdIntro(force){
     document.body.style.overflow=prevOverflow;
     over.style.transition="opacity .85s ease,transform 1.1s cubic-bezier(.16,1,.3,1)";
     over.style.opacity="0";over.style.transform="scale(1.06)";
-    if(window.qdUltra)window.qdUltra.royalShower();
     setTimeout(()=>{over.remove();if(window.__qdIntro===api)window.__qdIntro=null},950);
   };
   skip.onclick=finish;
