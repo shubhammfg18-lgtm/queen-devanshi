@@ -7,6 +7,7 @@ Sab kuch ek hi `index.html` me hai (HTML + CSS + JS + photos + music engine inli
 
 ## Package me kya hai
 - `index.html` — poori website (offline bhi chalati hai)
+- `og-cover.jpg` — WhatsApp / social share preview cover
 - `.github/workflows/deploy.yml` — GitHub Pages auto-deploy workflow
 - `.nojekyll` — Jekyll processing off rakhne ke liye
 - `README.md` — ye file
@@ -25,6 +26,11 @@ Music start karne ke liye lifafa kholo / tap karo (browser autoplay policy ke li
 01 Jashn · 02 Kahani · 03 Wajah (6 flip-cards) · 04 Wish · 05 Lifafe · 06 Pyaar · 07 Yaadein
 · 08 Touhou (Queen Devanshi 👑) · 09 Quiz (12 sawaal) · 10 Chitthi · 11 Tohfa (WhatsApp)
 · 12 Aasmaan (Firework Show 🎆) · 13 2028 ka Lifafa (Time Capsule 💌) · 🖤 secret
+
+## 3D & Visuals ✨
+- Inline **WebGL 3D engine** (zero external libraries): 3D depth-parallax starfield + rotating **3D Royal Crown 👑** with gold/fresnel shading, jo music ke saath react karta hai (`AnalyserNode`)
+- Wajah flip-cards par **3D pointer tilt** (pointer: fine + reduced-motion aware)
+- Open Graph share card + gold "D" favicon
 
 ## Music 🎧
 - 16-bar lyrical composition: warm pad, harp arpeggio, celesta melody, soft flute counter-melody, halka groove, stereo reverb + ping-pong delay
