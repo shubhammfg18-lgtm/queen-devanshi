@@ -1048,8 +1048,681 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .glass{border-color:rgba(251,241,227,.12)}
 @media (max-width:640px){#ch-capsule{padding-bottom:10.5rem}#ch-aasmaan{padding-bottom:5rem}}
 </style>
-  </head>
+  <style>
+/* ============================================================
+   👑 SHASTRA BHANDAR — Devanshi Rani ke liye (11 shastra)
+   ============================================================ */
+#sb-fab{position:fixed;left:16px;bottom:16px;z-index:9000;display:flex;align-items:center;gap:9px;padding:13px 20px;border:none;border-radius:999px;cursor:pointer;font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:700;letter-spacing:.3px;color:#2a1503;background:linear-gradient(135deg,#ffe3a3,#ffb455 45%,#ff8f3d);box-shadow:0 8px 28px rgba(255,170,60,.45),0 0 0 1px rgba(255,255,255,.28) inset;transition:transform .2s ease,box-shadow .2s ease;animation:sbFabGlow 2.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+#sb-fab:hover{transform:translateY(-3px) scale(1.04)}
+#sb-fab:active{transform:scale(.96)}
+#sb-fab .sb-fab-ico{font-size:19px;animation:sbFabBob 2s ease-in-out infinite;display:inline-block}
+@keyframes sbFabGlow{0%,100%{box-shadow:0 8px 28px rgba(255,170,60,.45),0 0 0 1px rgba(255,255,255,.28) inset}50%{box-shadow:0 8px 44px rgba(255,196,90,.85),0 0 0 1px rgba(255,255,255,.45) inset}}
+@keyframes sbFabBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(5deg)}}
+
+#sb-overlay{position:fixed;inset:0;z-index:9999;display:none;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#3a1c5c 0%,#241038 38%,#150a26 70%,#0b0614 100%);color:#fff5e4;font-family:Georgia,'Times New Roman',serif}
+#sb-overlay.open{display:block}
+#sb-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.sb-nebula{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0}
+.sb-nebula.a{width:520px;height:520px;left:-140px;top:-120px;background:radial-gradient(circle,#b79bff,transparent 65%)}
+.sb-nebula.b{width:560px;height:560px;right:-160px;bottom:-160px;background:radial-gradient(circle,#ff7eb6,transparent 65%);opacity:.35}
+.sb-nebula.c{width:420px;height:420px;left:38%;top:55%;background:radial-gradient(circle,#ffb455,transparent 65%);opacity:.22}
+
+#sb-stage{position:relative;z-index:2;height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:26px 16px 60px;box-sizing:border-box}
+#sb-stage.shake{animation:sbShake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes sbShake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(4px,-2px)}30%,50%,70%{transform:translate(-9px,3px)}40%,60%{transform:translate(9px,-3px)}}
+
+.sb-screen{display:none;width:100%;max-width:860px;flex-direction:column;align-items:center;text-align:center;animation:sbScreenIn .5s ease both}
+.sb-screen.active{display:flex}
+@keyframes sbScreenIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.sb-kicker{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#ffd79a;opacity:.9;margin:0 0 8px}
+.sb-title{font-size:clamp(26px,5vw,42px);line-height:1.08;margin:0 0 10px;font-weight:700;background:linear-gradient(180deg,#fff3d6,#ffd79a 45%,#ff9d45);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 34px rgba(255,180,85,.25)}
+.sb-sub{font-size:clamp(14px,2.6vw,18px);color:#e9dcff;opacity:.92;margin:0 0 6px;max-width:620px;line-height:1.5}
+.sb-progress{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px auto 4px;max-width:360px}
+.sb-dot{flex:0 0 26px;width:26px;height:8px;border-radius:99px;background:rgba(255,255,255,.14);transition:all .4s}
+.sb-dot.done{background:linear-gradient(90deg,#ffd79a,#ff9d45);box-shadow:0 0 12px rgba(255,180,85,.7)}
+.sb-dot.now{background:linear-gradient(90deg,#b79bff,#ff7eb6);box-shadow:0 0 14px rgba(183,155,255,.8);animation:sbDotPulse 1.2s ease-in-out infinite}
+@keyframes sbDotPulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.5)}}
+
+.sb-btn{position:relative;z-index:6;margin-top:22px;padding:15px 34px;border:none;border-radius:999px;cursor:pointer;font-family:Georgia,serif;font-size:18px;font-weight:700;color:#2a1503;background:linear-gradient(135deg,#ffe3a3,#ffb455 45%,#ff8f3d);box-shadow:0 10px 34px rgba(255,170,60,.5),0 0 0 1px rgba(255,255,255,.3) inset;transition:transform .18s,box-shadow .18s;animation:sbFabGlow 2.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.sb-btn:hover{transform:translateY(-3px) scale(1.04)}
+.sb-btn:active{transform:scale(.96)}
+.sb-btn.ghost{background:rgba(255,255,255,.08);color:#ffe9c4;box-shadow:0 0 0 1px rgba(255,215,154,.4) inset;animation:none}
+.sb-btn.ghost:hover{background:rgba(255,255,255,.14)}
+
+/* ---------- 3D GIFT BOX ---------- */
+.sb-box-scene{pointer-events:none;margin-top:34px;width:300px;height:300px;display:flex;align-items:center;justify-content:center;perspective:900px;position:relative}
+.sb-box-glow{pointer-events:none;position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.4),rgba(183,155,255,.18) 55%,transparent 70%);filter:blur(6px);animation:sbGlowPulse 2.6s ease-in-out infinite}
+@keyframes sbGlowPulse{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+.sb-rays{pointer-events:none;position:absolute;width:460px;height:460px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg 12deg,rgba(255,215,154,.14) 12deg 24deg,transparent 24deg 36deg,rgba(255,215,154,.14) 36deg 48deg,transparent 48deg 60deg,rgba(255,215,154,.14) 60deg 72deg,transparent 72deg 84deg,rgba(255,215,154,.14) 84deg 96deg,transparent 96deg 108deg,rgba(255,215,154,.14) 108deg 120deg,transparent 120deg 132deg,rgba(255,215,154,.14) 132deg 144deg,transparent 144deg 156deg,rgba(255,215,154,.14) 156deg 168deg,transparent 168deg 180deg,rgba(255,215,154,.14) 180deg 192deg,transparent 192deg 204deg,rgba(255,215,154,.14) 204deg 216deg,transparent 216deg 228deg,rgba(255,215,154,.14) 228deg 240deg,transparent 240deg 252deg,rgba(255,215,154,.14) 252deg 264deg,transparent 264deg 276deg,rgba(255,215,154,.14) 276deg 288deg,transparent 288deg 300deg,rgba(255,215,154,.14) 300deg 312deg,transparent 312deg 324deg,rgba(255,215,154,.14) 324deg 336deg,transparent 336deg 348deg,rgba(255,215,154,.14) 348deg 360deg);-webkit-mask-image:radial-gradient(circle,#000 0%,transparent 68%);mask-image:radial-gradient(circle,#000 0%,transparent 68%);animation:sbRaysSpin 26s linear infinite}
+@keyframes sbRaysSpin{to{transform:rotate(360deg)}}
+
+.sb-box{position:relative;width:170px;height:150px;transform-style:preserve-3d;animation:sbBoxIdle 5s ease-in-out infinite}
+@keyframes sbBoxIdle{0%,100%{transform:rotateX(-16deg) rotateY(-28deg) translateY(0)}50%{transform:rotateX(-16deg) rotateY(28deg) translateY(-12px)}}
+.sb-box.opening{animation:sbBoxOpen .9s cubic-bezier(.2,.8,.3,1) both}
+@keyframes sbBoxOpen{0%{transform:rotateX(-16deg) rotateY(0) scale(1)}35%{transform:rotateX(-16deg) rotateY(0) scale(1.12) translateY(6px)}100%{transform:rotateX(-16deg) rotateY(0) scale(1.05)}}
+.sb-face{position:absolute;box-sizing:border-box;background:linear-gradient(160deg,#5b2a86,#3a1c5c 60%,#2a1245);border:1px solid rgba(255,215,154,.35);box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+.sb-face::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);background:linear-gradient(90deg,#ff9d45,#ffd79a,#ff9d45);box-shadow:0 0 14px rgba(255,180,85,.55)}
+.sb-f-front{width:170px;height:150px;transform:translateZ(85px)}
+.sb-f-back{width:170px;height:150px;transform:rotateY(180deg) translateZ(85px)}
+.sb-f-right{width:170px;height:150px;transform:rotateY(90deg) translateZ(85px)}
+.sb-f-left{width:170px;height:150px;transform:rotateY(-90deg) translateZ(85px)}
+.sb-f-bottom{width:170px;height:170px;transform:rotateX(90deg) translateZ(75px)}
+.sb-f-bottom::after{display:none}
+.sb-lid{position:absolute;left:50%;top:-46px;width:196px;height:46px;margin-left:-98px;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.7,.3,1),opacity .85s ease;z-index:3}
+.sb-box.opening .sb-lid{transform:translateY(-190px) rotateX(-38deg) rotateZ(-14deg) translateX(-60px);opacity:0}
+.sb-lid .sb-face{border-color:rgba(255,215,154,.5)}
+.sb-l-front{width:196px;height:46px;transform:translateZ(98px)}
+.sb-l-back{width:196px;height:46px;transform:rotateY(180deg) translateZ(98px)}
+.sb-l-right{width:196px;height:46px;transform:rotateY(90deg) translateZ(98px)}
+.sb-l-left{width:196px;height:46px;transform:rotateY(-90deg) translateZ(98px)}
+.sb-l-top{width:196px;height:196px;transform:rotateX(90deg) translateZ(23px)}
+.sb-l-top::after{left:0;right:0;top:50%;bottom:auto;width:auto;height:26px;transform:translateY(-50%)}
+.sb-bow{position:absolute;left:50%;top:-44px;transform:translateX(-50%) translateZ(125px);font-size:52px;z-index:4;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5));transition:transform .85s cubic-bezier(.2,.7,.3,1),opacity .85s ease}
+.sb-box.opening .sb-bow{transform:translateX(-110px) translateY(-240px) translateZ(125px) rotate(-40deg) scale(1.35);opacity:0}
+.sb-lightburst{position:absolute;left:50%;top:38%;width:60px;height:60px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,#fff8e6,#ffd79a 40%,rgba(255,157,69,.0) 70%);pointer-events:none;z-index:5}
+.sb-box.opening .sb-lightburst{animation:sbBurst .9s ease-out both}
+@keyframes sbBurst{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-50%) scale(9);opacity:0}}
+.sb-shockwave{position:absolute;left:50%;top:42%;width:120px;height:120px;border-radius:50%;border:3px solid rgba(255,215,154,.85);transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:5}
+.sb-box.opening .sb-shockwave{animation:sbShock .8s ease-out both}
+@keyframes sbShock{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(-50%,-50%) scale(4.2);opacity:0}}
+.sb-box-hint{margin-top:8px;font-size:14px;color:#ffd79a;letter-spacing:2px;text-transform:uppercase;opacity:.85;animation:sbHintPulse 1.6s ease-in-out infinite}
+@keyframes sbHintPulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* ---------- WEAPON REVEAL ---------- */
+.sb-weapon-stage{position:relative;margin-top:18px;width:min(560px,92vw);height:min(295px,48vw);display:flex;align-items:center;justify-content:center}
+.sb-weapon-rays{pointer-events:none;position:absolute;width:560px;height:560px;max-width:130vw;max-height:130vw;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg 10deg,rgba(255,215,154,.16) 10deg 20deg,transparent 20deg 30deg,rgba(255,215,154,.16) 30deg 40deg,transparent 40deg 50deg,rgba(255,215,154,.16) 50deg 60deg,transparent 60deg 70deg,rgba(255,215,154,.16) 70deg 80deg,transparent 80deg 90deg,rgba(255,215,154,.16) 90deg 100deg,transparent 100deg 110deg,rgba(255,215,154,.16) 110deg 120deg,transparent 120deg 130deg,rgba(255,215,154,.16) 130deg 140deg,transparent 140deg 150deg,rgba(255,215,154,.16) 150deg 160deg,transparent 160deg 170deg,rgba(255,215,154,.16) 170deg 180deg,transparent 180deg 190deg,rgba(255,215,154,.16) 190deg 200deg,transparent 200deg 210deg,rgba(255,215,154,.16) 210deg 220deg,transparent 220deg 230deg,rgba(255,215,154,.16) 230deg 240deg,transparent 240deg 250deg,rgba(255,215,154,.16) 250deg 260deg,transparent 260deg 270deg,rgba(255,215,154,.16) 270deg 280deg,transparent 280deg 290deg,rgba(255,215,154,.16) 290deg 300deg,transparent 300deg 310deg,rgba(255,215,154,.16) 310deg 320deg,transparent 320deg 330deg,rgba(255,215,154,.16) 330deg 340deg,transparent 340deg 350deg,rgba(255,215,154,.16) 350deg 360deg);-webkit-mask-image:radial-gradient(circle,#000 0%,transparent 66%);mask-image:radial-gradient(circle,#000 0%,transparent 66%);animation:sbRaysSpin 18s linear infinite}
+.sb-weapon-glow{pointer-events:none;position:absolute;width:70%;height:60%;border-radius:50%;background:radial-gradient(circle,var(--sb-glow,rgba(255,180,85,.45)),transparent 68%);filter:blur(18px);animation:sbGlowPulse 2.2s ease-in-out infinite}
+.sb-weapon-svg{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55)) drop-shadow(0 0 22px var(--sb-glow,rgba(255,180,85,.5)))}
+.sb-weapon-svg svg{width:100%;height:100%;max-height:100%}
+.sb-weapon-svg.enter{animation:sbWeaponIn .8s cubic-bezier(.16,1.4,.3,1) both}
+@keyframes sbWeaponIn{0%{transform:scale(.15) rotate(-10deg);opacity:0}60%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.sb-weapon-name{font-size:clamp(24px,4.8vw,38px);margin:14px 0 4px;font-weight:700;letter-spacing:1px;background:linear-gradient(180deg,#fff3d6,#ffd79a 50%,#ff9d45);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sbSlam .55s cubic-bezier(.2,1.6,.3,1) both}
+.sb-weapon-tag{display:inline-block;max-width:92vw;line-height:1.3;border-radius:22px!important;font-size:clamp(14px,2.6vw,18px);padding:8px 22px;border-radius:999px;color:#2a1503;font-weight:700;background:linear-gradient(135deg,#ffe3a3,#ffb455);box-shadow:0 6px 22px rgba(255,170,60,.5);animation:sbSlam .55s .12s cubic-bezier(.2,1.6,.3,1) both}
+.sb-weapon-desc{margin-top:12px;font-size:clamp(13px,2.4vw,16px);color:#e9dcff;opacity:.9;animation:sbSlam .55s .22s ease both}
+@keyframes sbSlam{0%{transform:translateY(26px) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.sb-weapon-num{position:absolute;top:2px;right:6px;font-size:13px;letter-spacing:3px;color:#ffd79a;opacity:.8}
+
+/* ---------- FINALE ---------- */
+.sb-finale-crown{font-size:74px;animation:sbCrownFloat 3s ease-in-out infinite;filter:drop-shadow(0 0 26px rgba(255,190,90,.8))}
+@keyframes sbCrownFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.sb-finale-title{font-size:clamp(24px,5vw,40px);margin:10px 0 6px;font-weight:700;background:linear-gradient(180deg,#fff3d6,#ffd79a 50%,#ff9d45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sb-finale-sub{font-size:clamp(14px,2.6vw,18px);color:#e9dcff;max-width:640px;line-height:1.55;margin:0 0 8px}
+.sb-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%;max-width:820px;margin-top:20px}
+.sb-card{flex:0 1 calc(33.333% - 10px)}
+@media(max-width:640px){.sb-card{flex-basis:calc(50% - 7px)}}
+.sb-card{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,215,154,.3);border-radius:18px;padding:14px 10px 12px;animation:sbCardIn .6s cubic-bezier(.2,1.3,.3,1) both;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@keyframes sbCardIn{0%{transform:translateY(30px) scale(.8);opacity:0}100%{transform:none;opacity:1}}
+.sb-card .sb-card-svg{height:86px;display:flex;align-items:center;justify-content:center}
+.sb-card .sb-card-svg svg{width:100%;height:100%}
+.sb-card-name{font-size:16px;font-weight:700;color:#ffe9c4;margin-top:8px}
+.sb-card-tag{font-size:12.5px;color:#ffd79a;margin-top:2px}
+.sb-finale-quote{margin-top:24px;font-size:clamp(15px,3vw,20px);font-style:italic;color:#ffe9c4;max-width:640px;line-height:1.6}
+
+/* ---------- overlay chrome ---------- */
+.sb-close{position:absolute;top:14px;right:14px;z-index:10;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,215,154,.45);background:rgba(20,10,34,.6);color:#ffe9c4;font-size:19px;cursor:pointer;transition:transform .2s,background .2s}
+.sb-close:hover{transform:rotate(90deg) scale(1.08);background:rgba(60,30,90,.8)}
+.sb-sound{position:absolute;top:14px;left:14px;z-index:10;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,215,154,.45);background:rgba(20,10,34,.6);color:#ffe9c4;font-size:14px;cursor:pointer;font-family:Georgia,serif}
+.sb-sound:hover{background:rgba(60,30,90,.8)}
+
+.sb-intro-gift{font-size:88px;margin-top:26px;animation:sbIntroGift 2.8s ease-in-out infinite;filter:drop-shadow(0 12px 26px rgba(255,170,60,.45))}
+@keyframes sbIntroGift{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-14px) rotate(4deg) scale(1.06)}}
+.sb-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;max-width:560px}
+.sb-chip{font-size:13px;letter-spacing:1px;padding:7px 14px;border-radius:999px;color:#ffe9c4;border:1px solid rgba(255,215,154,.4);background:rgba(255,255,255,.06)}
+.sb-weapon-badge{position:absolute;top:6px;left:4px;z-index:6;transform:rotate(-6deg);font-size:13px;font-weight:700;letter-spacing:1.5px;color:#2a1503;background:linear-gradient(135deg,#ffe3a3,#ffb455);padding:8px 14px;border-radius:999px;box-shadow:0 8px 22px rgba(255,170,60,.55);animation:sbBadgeBob 2s ease-in-out infinite;pointer-events:none}
+@keyframes sbBadgeBob{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-5px)}}
+.sb-card-name{font-size:15px;line-height:1.3}
+.sb-card-dev{font-size:11px;color:#ff9ecb;margin-top:3px;letter-spacing:.4px}
+@media(max-width:640px){.sb-kicker{letter-spacing:2px;font-size:11px}}
+@media (prefers-reduced-motion: reduce){
+  .sb-box,.sb-rays,.sb-weapon-rays,.sb-finale-crown,.sb-intro-gift,.sb-weapon-badge,#sb-fab .sb-fab-ico{animation:none!important}
+}
+</style>
+</head>
   <body>
     <div id="root"></div>
-  </body>
+  <button id="sb-fab" type="button" aria-label="Shastra Bhandar kholo"><span class="sb-fab-ico">🎁</span><span>Shastra Bhandar</span></button>
+
+<div id="sb-overlay" role="dialog" aria-modal="true" aria-label="Devanshi Rani ka Shastra Bhandar">
+  <div class="sb-nebula a"></div><div class="sb-nebula b"></div><div class="sb-nebula c"></div>
+  <canvas id="sb-canvas"></canvas>
+  <button class="sb-sound" id="sb-sound" type="button">🔊 Sound</button>
+  <button class="sb-close" id="sb-close" type="button" aria-label="Band karo">✕</button>
+
+  <div id="sb-stage">
+    <!-- INTRO -->
+    <section class="sb-screen" id="sb-screen-intro">
+      <p class="sb-kicker">👑 Sirf Devanshi Rani ke liye</p>
+      <h1 class="sb-title">Shastra Bhandar</h1>
+      <p class="sb-sub">Devanshi Rani, tumhare liye 11 shastra 😂<br>Har box kholo — bas hasna rokna mat!</p>
+      <div class="sb-progress" id="sb-progress-intro"></div>
+      <div class="sb-intro-gift">🎁</div>
+      <div class="sb-chips"><span class="sb-chip">AK-47</span><span class="sb-chip">BrahMos</span><span class="sb-chip">Agni-5</span><span class="sb-chip">Akash</span><span class="sb-chip">Rafale</span><span class="sb-chip">S-400</span><span class="sb-chip">Pinaka</span><span class="sb-chip">Tejas</span><span class="sb-chip">Arjun Tank</span><span class="sb-chip">Nag Missile</span><span class="sb-chip">👑 Devanshi Rani Astra</span></div>
+      <button class="sb-btn" id="sb-start" type="button">🎁 Pehla Box Kholo</button>
+      <p class="sb-box-hint">11 boxes · hasi unlimited 😂</p>
+    </section>
+
+    <!-- BOX -->
+    <section class="sb-screen" id="sb-screen-box">
+      <p class="sb-kicker" id="sb-box-kicker">Box 1 / 11</p>
+      <h2 class="sb-title" id="sb-box-title">Ek aur tohfa...</h2>
+      <div class="sb-progress" id="sb-progress-box"></div>
+      <div class="sb-box-scene">
+        <div class="sb-rays"></div>
+        <div class="sb-box-glow"></div>
+        <div class="sb-box" id="sb-box">
+          <div class="sb-face sb-f-front"></div>
+          <div class="sb-face sb-f-back"></div>
+          <div class="sb-face sb-f-right"></div>
+          <div class="sb-face sb-f-left"></div>
+          <div class="sb-face sb-f-bottom"></div>
+          <div class="sb-lid" id="sb-lid">
+            <div class="sb-face sb-l-top"></div>
+            <div class="sb-face sb-l-front"></div>
+            <div class="sb-face sb-l-back"></div>
+            <div class="sb-face sb-l-right"></div>
+            <div class="sb-face sb-l-left"></div>
+          </div>
+          <div class="sb-bow">🎀</div>
+          <div class="sb-lightburst"></div>
+          <div class="sb-shockwave"></div>
+        </div>
+      </div>
+      <button class="sb-btn" id="sb-open-btn" type="button">🎁 Box Kholo!</button>
+      <p class="sb-box-hint" id="sb-box-hint">andar kya hoga? 😏</p>
+    </section>
+
+    <!-- REVEAL -->
+    <section class="sb-screen" id="sb-screen-reveal">
+      <p class="sb-kicker" id="sb-reveal-kicker">Shastra mil gaya!</p>
+      <div class="sb-weapon-stage" id="sb-weapon-stage">
+        <div class="sb-weapon-rays"></div>
+        <div class="sb-weapon-glow" id="sb-weapon-glow"></div>
+        <div class="sb-weapon-badge">👑 DEVANSHI RANI EDITION</div>
+        <div class="sb-weapon-svg" id="sb-weapon-svg"></div>
+        <div class="sb-weapon-num" id="sb-weapon-num"></div>
+      </div>
+      <h2 class="sb-weapon-name" id="sb-weapon-name"></h2>
+      <div><span class="sb-weapon-tag" id="sb-weapon-tag"></span></div>
+      <p class="sb-weapon-desc" id="sb-weapon-desc"></p>
+      <button class="sb-btn" id="sb-next-btn" type="button">🎁 Agla Box Kholo →</button>
+    </section>
+
+    <!-- FINALE -->
+    <section class="sb-screen" id="sb-screen-finale">
+      <div class="sb-finale-crown">👑</div>
+      <h2 class="sb-finale-title">Devanshi Rani 👑</h2>
+      <p class="sb-finale-sub">Akhand Bharat ka plan ready hai 😎<br>11 shastra, ek hi boss — <b>Devanshi Rani</b> 👑🇮🇳</p>
+      <div class="sb-grid" id="sb-grid"></div>
+      <p class="sb-finale-quote">Devanshi Rani hasi toh mission pass 😂👑</p>
+      <button class="sb-btn ghost" id="sb-again" type="button">🔁 Phir se kholo</button>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ================= WEAPONS ================= */
+  var WEAPONS = [
+    {
+      name:"AK-47 🔥", tag:"Pehla hi itna shor, aage socho 😂", desc:"Devanshi Rani ek baar shuru ho jaye toh AK-47 bhi break maang le 🤣",
+      glow:"rgba(255,120,60,.5)",
+      svg:'<svg viewBox="0 0 440 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AK-47"><defs><linearGradient id="ak-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#7a4a22"/></linearGradient><linearGradient id="ak-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5a6e"/><stop offset="1" stop-color="#23232e"/></linearGradient><linearGradient id="ak-mag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2e"/><stop offset="1" stop-color="#4a2c12"/></linearGradient></defs>'
+      +'<path d="M18 80 L118 70 L152 78 L152 110 L58 122 L22 106 Z" fill="url(#ak-wood)"/>'
+      +'<rect x="146" y="66" width="122" height="44" rx="7" fill="url(#ak-metal)"/>'
+      +'<rect x="268" y="70" width="72" height="36" rx="9" fill="url(#ak-wood)"/>'
+      +'<rect x="340" y="80" width="82" height="9" fill="#2c2c38"/>'
+      +'<rect x="416" y="75" width="17" height="19" rx="3" fill="#17171f"/>'
+      +'<rect x="394" y="56" width="6" height="26" fill="#17171f"/>'
+      +'<rect x="158" y="54" width="11" height="14" fill="#17171f"/>'
+      +'<path d="M202 108 L238 108 L250 162 Q226 176 206 160 Z" fill="url(#ak-mag)"/>'
+      +'<path d="M162 108 L186 108 L179 144 L159 141 Z" fill="url(#ak-wood)"/>'
+      +'<path d="M190 110 Q208 126 226 110" stroke="#101016" stroke-width="4" fill="none"/>'
+      +'<rect x="146" y="66" width="122" height="6" rx="3" fill="#9a9ab0" opacity=".55"/>'
+      +'<path d="M196 52 L206 24 L220 42 L234 18 L248 42 L262 24 L268 52 Z" fill="#ffb455" stroke="#9a620f" stroke-width="2"/><circle cx="234" cy="15" r="5" fill="#ff7eb6"/><rect x="196" y="52" width="72" height="8" rx="3" fill="#ff9d45"/>'
+      +'<circle cx="86" cy="97" r="15" fill="#ff7eb6" stroke="#ffd79a" stroke-width="3"/><text x="86" y="103" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="bold" fill="#ffffff">D</text>'
+      +'<text x="158" y="93" font-family="Georgia,serif" font-size="10" letter-spacing="1" fill="#ffd79a">DEVANSHI RANI</text>'
+      +'</svg>'
+    },
+    {
+      name:"BrahMos", tag:"Itna tez, rasta bhool gaya 🚀", desc:"Devanshi Rani ki entry ke aage ye bhi slow hai 😂",
+      glow:"rgba(120,200,255,.5)",
+      svg:'<svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BrahMos missile"><defs><linearGradient id="bm-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8ecf4"/><stop offset=".5" stop-color="#9aa6bc"/><stop offset="1" stop-color="#5a6478"/></linearGradient><radialGradient id="bm-flame" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffb455"/><stop offset="1" stop-color="#ff5e3a" stop-opacity="0"/></radialGradient></defs>'
+      +'<path d="M52 85 Q118 58 205 60 L205 110 Q118 112 52 85 Z" fill="url(#bm-body)"/>'
+      +'<rect x="205" y="60" width="178" height="50" fill="url(#bm-body)"/>'
+      +'<rect x="205" y="60" width="178" height="8" fill="#ffffff" opacity=".5"/>'
+      +'<path d="M148 110 L212 110 L206 132 L158 132 Z" fill="#2c3242"/>'
+      +'<path d="M252 110 L296 110 L280 146 L238 146 Z" fill="#d64541"/>'
+      +'<path d="M383 60 L428 34 L428 60 Z" fill="#d64541"/>'
+      +'<path d="M383 110 L428 136 L428 110 Z" fill="#d64541"/>'
+      +'<path d="M383 74 L428 74 L428 96 L383 96 Z" fill="#b03030"/>'
+      +'<circle cx="386" cy="85" r="16" fill="url(#bm-flame)"/>'
+      +'<circle cx="386" cy="85" r="7" fill="#fff3d0"/>'
+      +'<path d="M96 78 Q140 66 190 68" stroke="#3a4256" stroke-width="3" fill="none" opacity=".6"/>'
+      +'<g transform="rotate(-14 140 52)"><path d="M108 56 L118 32 L132 48 L146 26 L160 48 L170 32 L174 56 Z" fill="#ffb455" stroke="#9a620f" stroke-width="2"/><circle cx="146" cy="23" r="4" fill="#ff7eb6"/></g>'
+      +'<circle cx="332" cy="85" r="14" fill="#ff7eb6" stroke="#ffd79a" stroke-width="3"/><text x="332" y="91" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#ffffff">D</text>'
+      +'<text x="216" y="102" font-family="Georgia,serif" font-size="10" letter-spacing="1" fill="#39415a">DEVANSHI RANI</text>'
+      +'</svg>'
+    },
+    {
+      name:"Agni-5", tag:"Aag se zyada garam mood 🌶️", desc:"Devanshi Rani ko gussa mat dilana, bas 😤😂",
+      glow:"rgba(255,90,90,.5)",
+      svg:'<svg viewBox="0 0 220 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agni-5 missile"><defs><linearGradient id="ag-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a6478"/><stop offset=".5" stop-color="#e8ecf4"/><stop offset="1" stop-color="#5a6478"/></linearGradient><linearGradient id="ag-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffb455"/><stop offset="1" stop-color="#ff5e3a" stop-opacity="0"/></linearGradient></defs>'
+      +'<path d="M110 8 L146 92 L146 112 L74 112 L74 92 Z" fill="url(#ag-body)"/>'
+      +'<rect x="74" y="112" width="72" height="258" fill="url(#ag-body)"/>'
+      +'<rect x="74" y="112" width="10" height="258" fill="#ffffff" opacity=".35"/>'
+      +'<rect x="74" y="200" width="72" height="8" fill="#d64541" opacity=".8"/>'
+      +'<rect x="74" y="300" width="72" height="8" fill="#d64541" opacity=".8"/>'
+      +'<path d="M74 322 L38 398 L74 398 Z" fill="#d64541"/>'
+      +'<path d="M146 322 L182 398 L146 398 Z" fill="#d64541"/>'
+      +'<path d="M82 398 L138 398 L110 438 Z" fill="url(#ag-flame)"/>'
+      +'<circle cx="110" cy="404" r="9" fill="#fff3d0"/>'
+      +'<path d="M82 30 L94 4 L110 22 L126 4 L138 30 L142 44 L78 44 Z" fill="#ffb455" stroke="#9a620f" stroke-width="2"/><circle cx="110" cy="2" r="4" fill="#ff7eb6"/>'
+      +'<circle cx="110" cy="245" r="16" fill="#ff7eb6" stroke="#ffd79a" stroke-width="3"/><text x="110" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#ffffff">D</text>'
+      +'<text x="110" y="190" text-anchor="middle" transform="rotate(-90 110 190)" font-family="Georgia,serif" font-size="12" letter-spacing="2" fill="#b03030">DEVANSHI RANI</text>'
+      +'</svg>'
+    },
+    {
+      name:"Akash", tag:"Upar se sab bounce back ☔", desc:"Devanshi Rani ke aage drama bhi chhata leke bhagega 😂",
+      glow:"rgba(140,255,190,.45)",
+      svg:'<svg viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Akash missile"><defs><linearGradient id="ak-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f5fa"/><stop offset=".5" stop-color="#a8b4c8"/><stop offset="1" stop-color="#66728a"/></linearGradient><radialGradient id="ak-flame" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffb455"/><stop offset="1" stop-color="#ff5e3a" stop-opacity="0"/></radialGradient></defs>'
+      +'<rect x="40" y="158" width="360" height="16" rx="6" fill="#39415a" transform="rotate(-16 220 166)"/>'
+      +'<rect x="70" y="182" width="26" height="20" fill="#232a3e" transform="rotate(-16 83 192)"/>'
+      +'<rect x="330" y="182" width="26" height="20" fill="#232a3e" transform="rotate(-16 343 192)"/>'
+      +'<g transform="rotate(-16 220 110)">'
+      +'<path d="M70 110 Q130 84 210 86 L210 134 Q130 136 70 110 Z" fill="url(#ak-body)"/>'
+      +'<rect x="210" y="86" width="150" height="48" fill="url(#ak-body)"/>'
+      +'<rect x="210" y="86" width="150" height="7" fill="#ffffff" opacity=".5"/>'
+      +'<path d="M360 86 L398 66 L398 86 Z" fill="#3fae6a"/>'
+      +'<path d="M360 134 L398 154 L398 134 Z" fill="#3fae6a"/>'
+      +'<path d="M360 100 L398 100 L398 120 L360 120 Z" fill="#2f8a54"/>'
+      +'<circle cx="362" cy="110" r="13" fill="url(#ak-flame)"/>'
+      +'<circle cx="362" cy="110" r="6" fill="#fff3d0"/>'
+      +'<path d="M250 118 L330 118 L330 126 L250 126 Z" fill="#3fae6a" opacity=".85"/>'
+      +'</g>'
+      +'<g transform="rotate(-16 228 70)"><path d="M198 82 L208 56 L222 72 L236 52 L248 72 L256 58 L258 82 Z" fill="#ffb455" stroke="#9a620f" stroke-width="2"/><circle cx="236" cy="50" r="4" fill="#ff7eb6"/></g>'
+      +'<circle cx="232" cy="112" r="14" fill="#ff7eb6" stroke="#ffd79a" stroke-width="3"/><text x="232" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#ffffff">D</text>'
+      +'<text x="258" y="148" transform="rotate(-16 258 148)" font-family="Georgia,serif" font-size="12" letter-spacing="2" fill="#ffd79a">DEVANSHI RANI</text>'
+      +'</svg>'
+    },
+    {
+      name:"Rafale", tag:"Jet bhi line me ruk gaya ✈️", desc:"Rafale ki speed Devanshi Rani ki selfie ke aage fail 📸😂",
+      glow:"rgba(150,170,255,.5)",
+      svg:'<svg viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rafale jet"><defs><linearGradient id="rf-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d4e8"/><stop offset=".5" stop-color="#7d8ca8"/><stop offset="1" stop-color="#454f66"/></linearGradient><linearGradient id="rf-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9ff"/><stop offset="1" stop-color="#2a6ea8"/></linearGradient></defs>'
+      +'<path d="M220 12 L248 88 L248 158 L238 188 L202 188 L192 158 L192 88 Z" fill="url(#rf-body)"/>'
+      +'<path d="M194 108 L84 176 L92 192 L198 158 Z" fill="url(#rf-body)"/>'
+      +'<path d="M246 108 L356 176 L348 192 L242 158 Z" fill="url(#rf-body)"/>'
+      +'<path d="M204 162 L192 198 L210 198 L216 168 Z" fill="#5a6884"/>'
+      +'<path d="M236 162 L248 198 L230 198 L224 168 Z" fill="#5a6884"/>'
+      +'<ellipse cx="220" cy="72" rx="13" ry="28" fill="url(#rf-glass)"/>'
+      +'<path d="M220 12 L228 40 L212 40 Z" fill="#e8ecf4"/>'
+      +'<path d="M196 150 L244 150 L244 158 L196 158 Z" fill="#d64541" opacity=".85"/>'
+      +'<circle cx="220" cy="192" r="8" fill="#ffb455" opacity=".9"/>'
+      +'<g transform="rotate(16 220 32)"><path d="M202 38 L211 16 L220 31 L230 14 L239 31 L241 44 L199 44 Z" fill="#ffb455" stroke="#9a620f" stroke-width="2"/><circle cx="220" cy="12" r="4" fill="#ff7eb6"/></g>'
+      +'<circle cx="220" cy="172" r="13" fill="#ff7eb6" stroke="#ffd79a" stroke-width="3"/><text x="220" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#ffffff">D</text>'
+      +'<text x="340" y="150" transform="rotate(38 340 150)" font-family="Georgia,serif" font-size="9" letter-spacing="1" fill="#ffd79a">DEVANSHI RANI</text>'
+      +'</svg>'
+    },
+    {
+      name:"S-400", tag:"Door se hi no entry 🚫", desc:"Radar ne Devanshi Rani dekhi, khud hi band ho gaya 📡😂",
+      glow:"rgba(255,170,80,.5)",
+      svg:'<svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S-400 launcher"><defs><linearGradient id="s4-truck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a768e"/><stop offset="1" stop-color="#39415a"/></linearGradient><linearGradient id="s4-can" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8ecf4"/><stop offset="1" stop-color="#8a96b0"/></linearGradient></defs>'
+      +'<g transform="rotate(-32 210 150)">'
+      +'<rect x="80" y="118" width="260" height="27" rx="13" fill="url(#s4-can)"/>'
+      +'<rect x="80" y="84" width="260" height="27" rx="13" fill="url(#s4-can)"/>'
+      +'<rect x="80" y="118" width="260" height="6" fill="#d64541" opacity=".8"/>'
+      +'<rect x="80" y="84" width="260" height="6" fill="#d64541" opacity=".8"/>'
+      +'</g>'
+      +'<rect x="26" y="152" width="388" height="42" rx="9" fill="url(#s4-truck)"/>'
+      +'<path d="M336 152 L392 152 L410 176 L410 194 L336 194 Z" fill="url(#s4-truck)"/>'
+      +'<rect x="352" y="160" width="34" height="20" rx="4" fill="#bfe9ff" opacity=".85"/>'
+      +'<circle cx="92" cy="198" r="23" fill="#171a26"/><circle cx="92" cy="198" r="10" fill="#8a96b0"/>'
+      +'<circle cx="168" cy="198" r="23" fill="#171a26"/><circle cx="168" cy="198" r="10" fill="#8a96b0"/>'
+      +'<circle cx="330" cy="198" r="23" fill="#171a26"/><circle cx="330" cy="198" r="10" fill="#8a96b0"/>'
+      +'<rect x="26" y="152" width="388" height="7" fill="#ffffff" opacity=".18"/>'
+      +'<g transform="rotate(-32 188 72)"><path d="M160 86 L170 60 L184 76 L198 56 L212 76 L222 62 L224 86 Z" fill="#ffb455" stroke="#9a620f" stroke-width="2"/><circle cx="198" cy="54" r="4" fill="#ff7eb6"/></g>'
+      +'<circle cx="366" cy="174" r="13" fill="#ff7eb6" stroke="#ffd79a" stroke-width="3"/><text x="366" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#ffffff">D</text>'
+      +'<text x="48" y="180" font-family="Georgia,serif" font-size="12" letter-spacing="2" fill="#ffd79a">DEVANSHI RANI</text>'
+      +'</svg>'
+    }    ,
+    {
+      name:"Pinaka", tag:"12 dhamake ek saath 💥", desc:"Devanshi Rani ke 12 sawalon ke aage ye bhi kam hai 🤯", glow:"rgba(255,190,90,.5)",
+      svg:'<svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pinaka launcher"><defs><linearGradient id="pn-can" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9c4"/><stop offset="1" stop-color="#c98a4b"/></linearGradient><linearGradient id="pn-truck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a768e"/><stop offset="1" stop-color="#39415a"/></linearGradient></defs>'
+      +'<g transform="rotate(-24 215 140)">'
+      +'<rect x="80" y="88" width="270" height="25" rx="12" fill="url(#pn-can)"/>'
+      +'<rect x="80" y="120" width="270" height="25" rx="12" fill="url(#pn-can)"/>'
+      +'<rect x="80" y="152" width="270" height="25" rx="12" fill="url(#pn-can)"/>'
+      +'<rect x="80" y="88" width="270" height="5" fill="#d64541" opacity=".85"/>'
+      +'<rect x="80" y="120" width="270" height="5" fill="#d64541" opacity=".85"/>'
+      +'<circle cx="342" cy="100" r="7" fill="#23232e"/><circle cx="342" cy="132" r="7" fill="#23232e"/><circle cx="342" cy="164" r="7" fill="#23232e"/>'
+      +'<path d="M150 84 L160 58 L174 74 L188 54 L202 74 L212 60 L214 84 Z" fill="#ffb455" stroke="#9a620f" stroke-width="2"/><circle cx="188" cy="52" r="4" fill="#ff7eb6"/>'
+      +'<text x="228" y="138" font-family="Georgia,serif" font-size="12" letter-spacing="2" fill="#5a3a12">DEVANSHI RANI</text>'
+      +'</g>'
+      +'<rect x="26" y="156" width="388" height="40" rx="9" fill="url(#pn-truck)"/>'
+      +'<rect x="26" y="156" width="388" height="7" fill="#ffffff" opacity=".18"/>'
+      +'<circle cx="95" cy="199" r="22" fill="#171a26"/><circle cx="95" cy="199" r="9" fill="#8a96b0"/>'
+      +'<circle cx="345" cy="199" r="22" fill="#171a26"/><circle cx="345" cy="199" r="9" fill="#8a96b0"/>'
+      +'<circle cx="150" cy="176" r="12" fill="#ff7eb6" stroke="#ffd79a" stroke-width="3"/><text x="150" y="182" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#ffffff">D</text>'
+      +'</svg>'
+    },
+    {
+      name:"Tejas", tag:"Chhota pack, bada scene ✨", desc:"Size mat dekho, Devanshi Rani ki entry dekho 😎", glow:"rgba(150,220,255,.5)",
+      svg:'<svg viewBox="0 0 440 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tejas jet"><defs><linearGradient id="tj-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3fa"/><stop offset="1" stop-color="#7d8ca8"/></linearGradient><linearGradient id="tj-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9ff"/><stop offset="1" stop-color="#2a6ea8"/></linearGradient></defs>'
+      +'<path d="M352 94 L384 50 L406 50 L398 94 Z" fill="#d64541"/>'
+      +'<path d="M24 108 Q95 80 200 82 L335 88 Q395 92 412 104 Q395 118 335 122 L200 126 Q95 128 24 108 Z" fill="url(#tj-body)"/>'
+      +'<ellipse cx="258" cy="89" rx="40" ry="14" fill="url(#tj-glass)" transform="rotate(-4 258 89)"/>'
+      +'<path d="M205 122 L262 122 L306 162 L250 162 Z" fill="#5a6884"/>'
+      +'<rect x="270" y="120" width="52" height="10" rx="4" fill="#39415a"/>'
+      +'<path d="M316 126 L348 126 L344 138 L312 138 Z" fill="#ff7eb6"/>'
+      +'<path d="M238 78 L248 56 L260 70 L272 52 L284 70 L288 80 Z" fill="#ffb455" stroke="#9a620f" stroke-width="2"/><circle cx="272" cy="50" r="4" fill="#ff7eb6"/>'
+      +'<circle cx="178" cy="106" r="13" fill="#ff7eb6" stroke="#ffd79a" stroke-width="3"/><text x="178" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#ffffff">D</text>'
+      +'<text x="56" y="113" font-family="Georgia,serif" font-size="10" letter-spacing="1" fill="#39415a">DEVANSHI RANI</text>'
+      +'</svg>'
+    },
+    {
+      name:"Arjun Tank", tag:"Tank bhi side ho gaya 🫡", desc:"Devanshi Rani aayi toh tank ne khud rasta bana diya 😂", glow:"rgba(160,220,150,.45)",
+      svg:'<svg viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arjun tank"><defs><linearGradient id="at-hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9a72"/><stop offset="1" stop-color="#4c5a3e"/></linearGradient></defs>'
+      +'<line x1="168" y1="74" x2="146" y2="26" stroke="#23232e" stroke-width="3"/>'
+      +'<rect x="318" y="84" width="108" height="13" rx="4" fill="#23232e"/>'
+      +'<path d="M145 110 L172 72 L302 72 L328 110 Z" fill="url(#at-hull)"/>'
+      +'<path d="M45 140 L398 140 L386 108 L68 108 Z" fill="url(#at-hull)"/>'
+      +'<rect x="34" y="136" width="374" height="50" rx="25" fill="#171a26"/>'
+      +'<circle cx="88" cy="161" r="16" fill="#8a96b0"/><circle cx="88" cy="161" r="7" fill="#39415a"/>'
+      +'<circle cx="152" cy="161" r="16" fill="#8a96b0"/><circle cx="152" cy="161" r="7" fill="#39415a"/>'
+      +'<circle cx="216" cy="161" r="16" fill="#8a96b0"/><circle cx="216" cy="161" r="7" fill="#39415a"/>'
+      +'<circle cx="280" cy="161" r="16" fill="#8a96b0"/><circle cx="280" cy="161" r="7" fill="#39415a"/>'
+      +'<circle cx="344" cy="161" r="16" fill="#8a96b0"/><circle cx="344" cy="161" r="7" fill="#39415a"/>'
+      +'<path d="M202 68 L214 42 L228 58 L242 38 L256 58 L264 44 L266 68 Z" fill="#ffb455" stroke="#9a620f" stroke-width="2"/><circle cx="242" cy="36" r="4" fill="#ff7eb6"/>'
+      +'<circle cx="236" cy="94" r="13" fill="#ff7eb6" stroke="#ffd79a" stroke-width="3"/><text x="236" y="100" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#ffffff">D</text>'
+      +'<text x="96" y="131" font-family="Georgia,serif" font-size="12" letter-spacing="3" fill="#ffd79a">DEVANSHI RANI</text>'
+      +'</svg>'
+    },
+    {
+      name:"Nag Missile", tag:"Ek nazar, seedha lock 👁️", desc:"Devanshi Rani ghoor le toh kaam khatam 😂", glow:"rgba(183,155,255,.5)",
+      svg:'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nag missile"><defs><linearGradient id="ng-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3fa"/><stop offset="1" stop-color="#7d8ca8"/></linearGradient></defs>'
+      +'<path d="M330 72 L386 38 L392 64 L356 76 Z" fill="#ff9d45"/>'
+      +'<path d="M330 108 L386 142 L392 116 L356 104 Z" fill="#ff9d45"/>'
+      +'<rect x="356" y="84" width="42" height="12" fill="#d64541"/>'
+      +'<path d="M35 90 Q92 60 172 70 L172 110 Q92 120 35 90 Z" fill="url(#ng-body)"/>'
+      +'<rect x="172" y="70" width="190" height="40" fill="url(#ng-body)"/>'
+      +'<rect x="172" y="70" width="190" height="7" fill="#ffffff" opacity=".5"/>'
+      +'<rect x="238" y="70" width="9" height="40" fill="#d64541" opacity=".85"/>'
+      +'<circle cx="78" cy="90" r="17" fill="#ffffff" stroke="#39415a" stroke-width="3"/>'
+      +'<circle cx="78" cy="90" r="8" fill="#ff7eb6"/><circle cx="78" cy="90" r="3.5" fill="#17171f"/>'
+      +'<path d="M215 60 L224 34 L236 49 L248 30 L260 49 L268 36 L270 60 Z" fill="#ffb455" stroke="#9a620f" stroke-width="2"/><circle cx="248" cy="28" r="4" fill="#ff7eb6"/>'
+      +'<circle cx="302" cy="90" r="13" fill="#ff7eb6" stroke="#ffd79a" stroke-width="3"/><text x="302" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#ffffff">D</text>'
+      +'<text x="176" y="96" font-family="Georgia,serif" font-size="9" letter-spacing="1" fill="#39415a">DEVANSHI RANI</text>'
+      +'<path d="M398 84 L426 90 L398 96 Z" fill="#ffb455"/>'
+      +'</svg>'
+    },
+    {
+      name:"👑 Devanshi Rani Astra", tag:"Sabse khatarnak wala hmmm 😱", desc:"Bandook-bandook sab side, Devanshi Rani ka hmmm hi kaafi hai 🤣", glow:"rgba(255,126,182,.55)",
+      svg:'<svg viewBox="0 0 440 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Devanshi Rani Astra secret weapon"><defs><linearGradient id="da-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3d1"/><stop offset=".55" stop-color="#ff7eb6"/><stop offset="1" stop-color="#e04a8a"/></linearGradient><linearGradient id="da-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffb455"/><stop offset="1" stop-color="#ff5e3a" stop-opacity="0"/></linearGradient></defs>'
+      +'<path d="M168 84 L184 28 L214 64 L244 18 L274 64 L304 28 L318 84 Z" fill="#ffb455" stroke="#9a620f" stroke-width="3"/>'
+      +'<circle cx="244" cy="14" r="7" fill="#ff7eb6"/><circle cx="184" cy="24" r="6" fill="#8affbe"/><circle cx="304" cy="24" r="6" fill="#8affbe"/>'
+      +'<rect x="166" y="84" width="156" height="18" rx="7" fill="#ff9d45"/>'
+      +'<circle cx="195" cy="93" r="5" fill="#ff4d6d"/><circle cx="244" cy="93" r="5" fill="#4dd7ff"/><circle cx="293" cy="93" r="5" fill="#ff4d6d"/>'
+      +'<path d="M178 238 L134 296 L178 296 Z" fill="#d64581"/>'
+      +'<path d="M310 238 L354 296 L310 296 Z" fill="#d64581"/>'
+      +'<rect x="178" y="102" width="132" height="172" rx="20" fill="url(#da-body)"/>'
+      +'<rect x="190" y="102" width="12" height="172" fill="#ffffff" opacity=".35"/>'
+      +'<ellipse cx="218" cy="152" rx="23" ry="15" fill="#17171f"/><ellipse cx="270" cy="152" rx="23" ry="15" fill="#17171f"/>'
+      +'<rect x="236" y="149" width="16" height="5" fill="#17171f"/>'
+      +'<path d="M226 188 Q244 204 262 188" stroke="#17171f" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      +'<circle cx="244" cy="222" r="15" fill="#ffb455" stroke="#fff3d6" stroke-width="3"/><text x="244" y="229" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="bold" fill="#7a3a00">D</text>'
+      +'<text x="244" y="260" text-anchor="middle" font-family="Georgia,serif" font-size="11" letter-spacing="1" fill="#ffffff">DEVANSHI RANI</text>'
+      +'<path d="M204 274 L244 326 L284 274 L264 274 L244 300 L224 274 Z" fill="url(#da-flame)"/>'
+      +'<text x="112" y="150" font-size="26" fill="#ff7eb6">♥</text><text x="336" y="190" font-size="22" fill="#ffb455">♥</text><text x="96" y="225" font-size="18" fill="#8affbe">♥</text>'
+      +'</svg>'
+    }
+
+  ];
+
+  /* ================= DOM ================= */
+  var overlay = document.getElementById('sb-overlay');
+  var stage = document.getElementById('sb-stage');
+  var canvas = document.getElementById('sb-canvas');
+  var ctx = canvas.getContext('2d');
+  var box = document.getElementById('sb-box');
+  var openBtn = document.getElementById('sb-open-btn');
+  var nextBtn = document.getElementById('sb-next-btn');
+  var screens = {
+    intro: document.getElementById('sb-screen-intro'),
+    box: document.getElementById('sb-screen-box'),
+    reveal: document.getElementById('sb-screen-reveal'),
+    finale: document.getElementById('sb-screen-finale')
+  };
+
+  var idx = 0, raf = null, particles = [], ambient = [], muted = false, audioCtx = null, busy = false;
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  function show(name){
+    for (var k in screens) screens[k].classList.toggle('active', k === name);
+    stage.scrollTop = 0;
+    requestAnimationFrame(function(){ stage.scrollTop = 0; });
+  }
+  function buildProgress(el, upto, now){
+    var html = '';
+    for (var i = 0; i < WEAPONS.length; i++){
+      html += '<span class="sb-dot' + (i < upto ? ' done' : (i === now ? ' now' : '')) + '"></span>';
+    }
+    el.innerHTML = html;
+  }
+  function shake(){
+    stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
+  }
+
+  /* ================= CANVAS PARTICLES ================= */
+  function resize(){
+    canvas.width = window.innerWidth * DPR;
+    canvas.height = window.innerHeight * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  function seedAmbient(){
+    ambient = [];
+    for (var i = 0; i < 70; i++){
+      ambient.push({ x: Math.random()*window.innerWidth, y: Math.random()*window.innerHeight,
+        r: Math.random()*1.8+.4, s: Math.random()*.35+.08, o: Math.random()*.5+.15,
+        hue: Math.random() < .7 ? '255,215,154' : '183,155,255' });
+    }
+  }
+  function burst(x, y, n, colors, power){
+    for (var i = 0; i < n; i++){
+      var a = Math.random()*Math.PI*2, v = (Math.random()*.7+.3) * (power || 9);
+      particles.push({ type:'spark', x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 2,
+        life:1, decay:Math.random()*.012+.008, size:Math.random()*3.2+1.2,
+        color: colors[Math.floor(Math.random()*colors.length)] });
+    }
+  }
+  function confettiBurst(n){
+    var colors = ['#ffd79a','#ffb455','#ff7eb6','#b79bff','#8affbe','#ffffff'];
+    for (var i = 0; i < n; i++){
+      particles.push({ type:'confetti', x: Math.random()*window.innerWidth, y: -20 - Math.random()*window.innerHeight*.4,
+        vx:(Math.random()-.5)*1.6, vy: Math.random()*2.4+1.6, rot: Math.random()*Math.PI, vr:(Math.random()-.5)*.25,
+        w: Math.random()*7+4, h: Math.random()*5+3, color: colors[Math.floor(Math.random()*colors.length)],
+        life:1, decay:.0016 });
+    }
+  }
+  function launchRocket(){
+    particles.push({ type:'rocket', x: Math.random()*window.innerWidth*.8 + window.innerWidth*.1,
+      y: window.innerHeight + 10, vx:(Math.random()-.5)*1.2, vy: -(Math.random()*4+8),
+      targetY: window.innerHeight*(.15+Math.random()*.3),
+      color: ['#ffd79a','#ff7eb6','#b79bff','#8affbe','#ffffff'][Math.floor(Math.random()*5)] });
+  }
+  function explode(x, y, color){
+    for (var i = 0; i < 46; i++){
+      var a = Math.random()*Math.PI*2, v = Math.random()*4.4+.6;
+      particles.push({ type:'spark', x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v,
+        life:1, decay:Math.random()*.014+.01, size:Math.random()*2.6+1, color: color });
+    }
+  }
+  function loop(){
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    var i, p;
+    for (i = 0; i < ambient.length; i++){
+      p = ambient[i];
+      p.y -= p.s; if (p.y < -4){ p.y = window.innerHeight + 4; p.x = Math.random()*window.innerWidth; }
+      var tw = .6 + .4*Math.sin(Date.now()/600 + i);
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7);
+      ctx.fillStyle = 'rgba(' + p.hue + ',' + (p.o*tw) + ')'; ctx.fill();
+    }
+    for (i = particles.length - 1; i >= 0; i--){
+      p = particles[i];
+      if (p.type === 'spark'){
+        p.x += p.vx; p.y += p.vy; p.vy += .06; p.vx *= .985; p.life -= p.decay;
+        if (p.life <= 0){ particles.splice(i,1); continue; }
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 7);
+        ctx.fillStyle = p.color; ctx.fill();
+      } else if (p.type === 'confetti'){
+        p.x += p.vx + Math.sin(p.y/40)*.8; p.y += p.vy; p.rot += p.vr; p.life -= p.decay;
+        if (p.y > window.innerHeight + 30 || p.life <= 0){ particles.splice(i,1); continue; }
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.min(p.life*2, 1); ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+      } else if (p.type === 'rocket'){
+        p.x += p.vx; p.y += p.vy; p.vy += .05;
+        ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 7);
+        ctx.fillStyle = p.color; ctx.fill();
+        if (p.y <= p.targetY || p.vy >= -1){ explode(p.x, p.y, p.color); particles.splice(i,1); }
+      }
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(loop);
+  }
+  function startLoop(){ if (!raf){ resize(); seedAmbient(); loop(); } }
+  function stopLoop(){ if (raf){ cancelAnimationFrame(raf); raf = null; } }
+
+  /* ================= SOUND (Web Audio synth) ================= */
+  function ac(){
+    if (!audioCtx){ try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function tone(freq, t0, dur, type, vol){
+    if (muted || !ac()) return;
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, audioCtx.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(vol || .18, audioCtx.currentTime + t0 + .02);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + t0 + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(audioCtx.currentTime + t0); o.stop(audioCtx.currentTime + t0 + dur + .05);
+  }
+  function noiseBurst(t0, dur, vol, freq){
+    if (muted || !ac()) return;
+    var len = Math.floor(audioCtx.sampleRate * dur), buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+    var src = audioCtx.createBufferSource(); src.buffer = buf;
+    var f = audioCtx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = freq || 900;
+    var g = audioCtx.createGain(); g.gain.value = vol || .3;
+    src.connect(f); f.connect(g); g.connect(audioCtx.destination); src.start(audioCtx.currentTime + t0);
+  }
+  function sfx(kind){
+    if (muted) return;
+    if (kind === 'open'){ noiseBurst(0, .5, .35, 1400); tone(90, 0, .5, 'sine', .4); tone(220, .05, .3, 'triangle', .15); }
+    if (kind === 'reveal'){ [523,659,784,1047].forEach(function(f,i){ tone(f, i*.09, .35, 'triangle', .16); }); }
+    if (kind === 'click'){ tone(660, 0, .08, 'triangle', .1); }
+    if (kind === 'finale'){ [523,659,784,1047,1319,1568].forEach(function(f,i){ tone(f, i*.11, .5, 'triangle', .16); }); noiseBurst(.2, .8, .2, 700); }
+  }
+
+  /* ================= FLOW ================= */
+  function resetBox(){
+    box.classList.remove('opening');
+    void box.offsetWidth;
+    document.getElementById('sb-box-kicker').textContent = 'Box ' + (idx+1) + ' / ' + WEAPONS.length;
+    var BOX_TITLES = ['Pehla box... kholo kholo 😏','Box 2 — ab kya niklega? 🤔','Box 3 — dhamaka time 💥','Box 4 — hasi badhti hui 😂','Box 5 — lagbhag aadha 😎','Box 6 — rukna mat ab 😅','Box 7 — ye wala alag hai ✨','Box 8 — sambhal ke kholo 😏','Box 9 — bas 2 aur 😱','Box 10 — nazar wala 👁️','Aakhri box! 👑💥'];
+    var BOX_HINTS = ['andar kya hoga? 😏','dar mat, khol de 😂','ye thoda heavy hai 💥','hasi meter upar ja raha hai 📈','box phenka nahi, good sign 😌','aawaz aa rahi hai... hasi ki? 😂','shine zyada hai is box me ✨','pehle photo, phir box 📸','bas 2 aur, ruk mat 😅','ek nazar wala aa gaya 👁️','saans rok lo... 😱'];
+    document.getElementById('sb-box-title').textContent = BOX_TITLES[idx] || 'Ek aur tohfa...';
+    var hintEl = document.getElementById('sb-box-hint'); if (hintEl) hintEl.textContent = BOX_HINTS[idx] || '';
+    buildProgress(document.getElementById('sb-progress-box'), idx, idx);
+    openBtn.disabled = false;
+  }
+  function openBox(){
+    if (busy) return; busy = true;
+    ac(); sfx('open'); shake();
+    var r = box.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + r.height/2, 90, ['#ffd79a','#ffb455','#ff7eb6','#b79bff','#ffffff'], 11);
+    box.classList.add('opening');
+    openBtn.disabled = true;
+    setTimeout(function(){ revealWeapon(); busy = false; }, 950);
+  }
+  function revealWeapon(){
+    var w = WEAPONS[idx];
+    var stageEl = document.getElementById('sb-weapon-stage');
+    stageEl.style.setProperty('--sb-glow', w.glow);
+    document.getElementById('sb-weapon-glow').style.background = 'radial-gradient(circle,' + w.glow + ',transparent 68%)';
+    var svgWrap = document.getElementById('sb-weapon-svg');
+    svgWrap.innerHTML = w.svg;
+    svgWrap.classList.remove('enter'); void svgWrap.offsetWidth; svgWrap.classList.add('enter');
+    document.getElementById('sb-weapon-name').textContent = w.name;
+    document.getElementById('sb-weapon-tag').textContent = w.tag;
+    document.getElementById('sb-weapon-desc').textContent = w.desc;
+    document.getElementById('sb-weapon-num').textContent = (idx+1 < 10 ? '0' + (idx+1) : (idx+1)) + ' / ' + WEAPONS.length;
+    document.getElementById('sb-reveal-kicker').textContent = '✨ Shastra mil gaya!';
+    nextBtn.textContent = (idx === WEAPONS.length - 1) ? '👑 Grand Finale Dekho' : '🎁 Agla Box Kholo →';
+    show('reveal');
+    sfx('reveal');
+    var r = stageEl.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + r.height/2, 60, ['#ffd79a','#ffb455','#ffffff'], 8);
+  }
+  function nextBox(){
+    sfx('click');
+    idx++;
+    if (idx >= WEAPONS.length){ finale(); return; }
+    resetBox();
+    show('box');
+  }
+  function finale(){
+    var grid = document.getElementById('sb-grid');
+    var html = '';
+    WEAPONS.forEach(function(w, i){
+      var svg = w.svg.replace(/id="([^"]+)"/g, 'id="$1-f' + i + '"').replace(/url\(#([^)]+)\)/g, 'url(#$1-f' + i + ')');
+      html += '<div class="sb-card" style="animation-delay:' + (i*0.12) + 's">'
+        + '<div class="sb-card-svg">' + svg + '</div>'
+        + '<div class="sb-card-name">' + w.name + '</div>'
+        + '<div class="sb-card-tag">' + w.tag + '</div><div class="sb-card-dev">👑 Devanshi Rani Edition</div></div>';
+    });
+    grid.innerHTML = html;
+    show('finale');
+    sfx('finale'); shake();
+    confettiBurst(160);
+    var fw = setInterval(launchRocket, 420);
+    setTimeout(function(){ clearInterval(fw); }, 5200);
+    setTimeout(function(){ confettiBurst(90); }, 1800);
+  }
+
+  /* ================= EVENTS ================= */
+  document.getElementById('sb-fab').addEventListener('click', function(){
+    ac(); sfx('click');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    startLoop();
+    idx = 0;
+    buildProgress(document.getElementById('sb-progress-intro'), 0, 0);
+    show('intro');
+  });
+  function closeOverlay(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    stopLoop();
+    particles = [];
+  }
+  document.getElementById('sb-close').addEventListener('click', closeOverlay);
+  document.getElementById('sb-start').addEventListener('click', function(){ sfx('click'); resetBox(); show('box'); });
+  openBtn.addEventListener('click', openBox);
+  nextBtn.addEventListener('click', nextBox);
+  document.getElementById('sb-again').addEventListener('click', function(){ sfx('click'); idx = 0; resetBox(); show('box'); });
+  document.getElementById('sb-sound').addEventListener('click', function(){
+    muted = !muted;
+    this.textContent = muted ? '🔇 Muted' : '🔊 Sound';
+    if (!muted) sfx('click');
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay.classList.contains('open')) closeOverlay(); });
+})();
+</script>
+</body>
 </html>

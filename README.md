@@ -26,6 +26,7 @@ Music start karne ke liye lifafa kholo / tap karo (browser autoplay policy ke li
 01 Jashn · 02 Kahani · 03 Wajah (6 flip-cards) · 04 Wish · 05 Lifafe · 06 Pyaar · 07 Yaadein
 · 08 Touhou (Queen Devanshi 👑) · 09 Quiz (12 sawaal) · 10 Chitthi · 11 Tohfa (WhatsApp)
 · 12 Aasmaan (Firework Show 🎆) · 13 2028 ka Lifafa (Time Capsule 💌) · 🖤 secret
++ **👑 Shastra Bhandar** — neeche-left gold button se khulta hai: 3D gift box → 6 weapons, ek ke baad ek!
 
 ## 3D & Visuals ✨
 - Inline **WebGL 3D engine** (zero external libraries): 3D depth-parallax starfield + rotating **3D Royal Crown 👑** with gold/fresnel shading, jo music ke saath react karta hai (`AnalyserNode`)
@@ -38,3 +39,23 @@ Music start karne ke liye lifafa kholo / tap karo (browser autoplay policy ke li
 - Har tap, card flip, quiz aur firework ke saath custom sound effects
 
 — banaya gaya, sirf Devanshi ke liye
+
+## 👑 Shastra Bhandar (naya ✨)
+- Website ke **neeche-left gold "🎁 Shastra Bhandar" button** se fullscreen experience khulta hai
+- **3D rotating gift box** (CSS 3D + golden ribbon + 🎀) — "Box Kholo" dabane par lid udti hai, light-burst, shockwave, screen-shake aur particle blast 💥
+- Ek ke baad ek **11 shastra**, har reveal par short mazaak line (bilkul doston wale tone me), weapon par golden crown 👑 + pink "D" badge:
+  1. **AK-47 🔥** — "Pehla hi itna shor, aage socho" — Devanshi Rani ek baar shuru ho jaye toh AK-47 bhi break maang le 🤣
+  2. **BrahMos** — "Itna tez, rasta bhool gaya" 🚀
+  3. **Agni-5** — "Aag se zyada garam mood" 🌶️
+  4. **Akash** — "Upar se sab bounce back" ☔
+  5. **Rafale** — "Jet bhi line me ruk gaya" ✈️
+  6. **S-400** — "Door se hi no entry" 🚫
+  7. **Pinaka** — "12 dhamake ek saath" 💥
+  8. **Tejas** — "Chhota pack, bada scene" ✨
+  9. **Arjun Tank** — "Tank bhi side ho gaya" 🫡
+  10. **Nag Missile** — "Ek nazar, seedha lock" 👁️
+  11. **👑 Devanshi Rani Astra** — "Sabse khatarnak wala hmmm" 😱 (sunglasses wali pink secret missile, aakhri box me!)
+- Har box ka title/hint bhi short funny badalta hai 😂
+- **Grand Finale 👑** — Devanshi Rani, saare 11 shastra grid me, confetti + fireworks 🎆, phir se khelne ka button
+- Saath me cosmic starfield particles, synth SFX (🔇 mute), 11 progress dots, ESC/X se band
+- Theme: Devanshi Rani Bharat ko **Akhand Bharat** banayengi — isliye ye shastra unhi ko mil rahe hain 🇮🇳 (poori tarah majak/fun ke liye 😄)
