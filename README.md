@@ -42,7 +42,7 @@ Music start karne ke liye lifafa kholo / tap karo (browser autoplay policy ke li
 
 ## 👑 Shastra Bhandar (naya ✨)
 - Website ke **neeche-left gold "🎁 Shastra Bhandar" button** se fullscreen experience khulta hai
-- **Themed queen image 👑** — website ke purple-gold theme wali queen-throne image (`queen-theme.jpg`) hero ke peeche halki background me aur Shastra Bhandar finale ke background me
+- **Themed queen image 👑** — website ke purple-gold theme wali queen-throne image (`queen-theme.jpg`) hero me upar golden arch-frame portrait me aur Shastra Bhandar finale ke background me
 - **3D rotating gift box** (CSS 3D + golden ribbon + 🎀) — "Box Kholo" dabane par lid udti hai, light-burst, shockwave, screen-shake aur particle blast 💥
 - Ek ke baad ek **11 shastra**, har reveal par short mazaak line (bilkul doston wale tone me), weapon par golden crown 👑 + pink "D" badge:
   1. **AK-47 🔥** — "Pehla hi itna shor, aage socho" — Devanshi Rani ek baar shuru ho jaye toh AK-47 bhi break maang le 🤣
