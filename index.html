@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="hi-Latn">
   <head>
-    <meta charset="UTF-8" /><script>(function(){try{if(/^https?:/.test(location.protocol)){var v="qd20261231b",p=new URLSearchParams(location.search);if(p.get("v")!==v){p.set("v",v);var u=new URL(location.href);u.search="?"+p.toString();location.replace(u.toString())}}}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
+    <meta charset="UTF-8" /><script>(function(){try{if(/^https?:/.test(location.protocol)){var v="qd20261232c",p=new URLSearchParams(location.search);if(p.get("v")!==v){p.set("v",v);var u=new URL(location.href);u.search="?"+p.toString();location.replace(u.toString())}}}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Devanshi ke liye ek surprise ✨</title>
     <meta name="theme-color" content="#170d22" />
@@ -1052,7 +1052,7 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 /* ============================================================
    👑 SHASTRA BHANDAR — Devanshi Rani ke liye (11 shastra)
    ============================================================ */
-#sb-fab{position:fixed;left:16px;bottom:16px;z-index:9000;display:flex;align-items:center;gap:9px;padding:13px 20px;border:none;border-radius:999px;cursor:pointer;font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:700;letter-spacing:.3px;color:#2a1503;background:linear-gradient(135deg,#ffe3a3,#ffb455 45%,#ff8f3d);box-shadow:0 8px 28px rgba(255,170,60,.45),0 0 0 1px rgba(255,255,255,.28) inset;transition:transform .2s ease,box-shadow .2s ease;animation:sbFabGlow 2.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+#sb-fab{position:fixed!important;left:16px;bottom:16px;z-index:999999!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;gap:9px;padding:13px 20px;border:none;border-radius:999px;cursor:pointer;font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:700;letter-spacing:.3px;color:#2a1503;background:linear-gradient(135deg,#ffe3a3,#ffb455 45%,#ff8f3d);box-shadow:0 8px 28px rgba(255,170,60,.45),0 0 0 1px rgba(255,255,255,.28) inset;transition:transform .2s ease,box-shadow .2s ease;animation:sbFabGlow 2.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
 #sb-fab:hover{transform:translateY(-3px) scale(1.04)}
 #sb-fab:active{transform:scale(.96)}
 #sb-fab .sb-fab-ico{font-size:19px;animation:sbFabBob 2s ease-in-out infinite;display:inline-block}
@@ -1178,6 +1178,18 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   .sb-box,.sb-rays,.sb-weapon-rays,.sb-finale-crown,.sb-intro-gift,.sb-weapon-badge,#sb-fab .sb-fab-ico{animation:none!important}
 }
 </style>
+<style>
+/* 👑 Themed queen image: hero ke peeche halki + Shastra finale background */
+main>header::before{content:"";position:absolute;inset:0;background:url(queen-theme.jpg) center 18%/cover no-repeat;opacity:.12;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 94%);mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 94%)}
+body>canvas{display:none!important}
+@media(max-width:768px){main>header::before{background-position:center 24%;opacity:.14}}
+@media(min-width:769px){main>header::before{background-position:center 12%;opacity:.13}}
+main>header>*{position:relative;z-index:1}
+.sb-finale-bg{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:.17;pointer-events:none;z-index:0!important}
+#sb-screen-finale>*{position:relative;z-index:1}
+#sb-screen-finale .sb-finale-bg{z-index:0}
+body.sb-open #sb-fab{display:none!important}
+</style>
 </head>
   <body>
     <div id="root"></div>
@@ -1250,6 +1262,7 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 
     <!-- FINALE -->
     <section class="sb-screen" id="sb-screen-finale">
+      <img class="sb-finale-bg" src="queen-theme.jpg" alt="">
       <div class="sb-finale-crown">👑</div>
       <h2 class="sb-finale-title">Devanshi Rani 👑</h2>
       <p class="sb-finale-sub">Akhand Bharat ka plan ready hai 😎<br>11 shastra, ek hi boss — <b>Devanshi Rani</b> 👑🇮🇳</p>
@@ -1699,6 +1712,7 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   document.getElementById('sb-fab').addEventListener('click', function(){
     ac(); sfx('click');
     overlay.classList.add('open');
+    document.body.classList.add('sb-open');
     document.body.style.overflow = 'hidden';
     startLoop();
     idx = 0;
@@ -1707,6 +1721,7 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   });
   function closeOverlay(){
     overlay.classList.remove('open');
+    document.body.classList.remove('sb-open');
     document.body.style.overflow = '';
     stopLoop();
     particles = [];
@@ -1722,7 +1737,17 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
     if (!muted) sfx('click');
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay.classList.contains('open')) closeOverlay(); });
+
+  /* safety: Shastra Bhandar button kabhi gayab na ho */
+  var fabEl = document.getElementById('sb-fab');
+  if (fabEl && document.body) document.body.appendChild(fabEl);
+  setInterval(function(){
+    var f = document.getElementById('sb-fab');
+    if (!f) { if (fabEl && document.body) document.body.appendChild(fabEl); return; }
+    if (f.style.display === 'none') f.style.display = 'flex';
+  }, 1000);
 })();
 </script>
+
 </body>
 </html>
