@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="hi-Latn">
   <head>
-    <meta charset="UTF-8" /><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
+    <meta charset="UTF-8" /><script>(function(){try{if(/^https?:/.test(location.protocol)){var v="qd20261231b",p=new URLSearchParams(location.search);if(p.get("v")!==v){p.set("v",v);var u=new URL(location.href);u.search="?"+p.toString();location.replace(u.toString())}}}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Devanshi ke liye ek surprise ✨</title>
     <meta name="theme-color" content="#170d22" />
@@ -537,6 +537,7 @@ vC=mix(vec3(1.0,0.82,0.52),vec3(0.82,0.68,1.0),fract(aPhase*3.7));}`;
 
 /* Cinematic Royal Intro — 3D WebGL VFX sequence, offline, zero external deps */
 /* Cinematic Royal Intro — 3D WebGL VFX sequence, offline, zero external deps */
+/* Cinematic Royal Intro — 3D WebGL VFX sequence, offline, zero external deps */
 function qdIntro(force){
   if(window.__qdIntro&&!force)return window.__qdIntro;
   if(window.__qdIntro&&force){window.__qdIntro.destroy();window.__qdIntro=null;}
@@ -598,18 +599,18 @@ function qdIntro(force){
   let introAC=null,scheduled=!1;
   const prompt=document.createElement("div");
   prompt.id="qd-sound-prompt";
-  prompt.textContent="🔊 TAP KARO — KHATARNAK SOUND CHALU KAREGA";
+  prompt.textContent="🔊 TAP ANYWHERE — INTRO MUSIC SYNC CHALU KAREGA";
   prompt.style.cssText="position:absolute;left:50%;bottom:74px;transform:translateX(-50%);z-index:7;pointer-events:auto;cursor:pointer;border:1px solid rgba(255,180,85,.55);border-radius:999px;background:rgba(12,6,20,.75);padding:10px 20px;color:#ffdca8;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;backdrop-filter:blur(8px);box-shadow:0 0 28px rgba(255,180,85,.22);animation:qdPulse 1.2s ease-in-out infinite;display:none";
   hud.appendChild(prompt);
   const noiseBuf=(a,dur)=>{
     const len=Math.max(1,Math.floor(a.sampleRate*dur)),b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);
     for(let k=0;k<len;k++)d[k]=Math.random()*2-1;return b;
   };
-  const score=(a,now)=>{
-    const T=o=>now+o;
+  const score=(a,now,off)=>{
+    const O=off||0,T=s=>now+Math.max(0,s-O),skip=(s,d)=>s+d<O;
     const master=a.createGain();master.gain.setValueAtTime(.0001,now);
-    master.gain.linearRampToValueAtTime(.32,T(.12));
-    master.gain.setValueAtTime(.32,T(6.2));
+    master.gain.linearRampToValueAtTime(.34,T(.12));
+    master.gain.setValueAtTime(.34,T(6.2));
     master.gain.exponentialRampToValueAtTime(.0001,T(7.05));
     const comp=a.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=14;
     comp.ratio.value=4;comp.attack.value=.005;comp.release.value=.22;
@@ -620,34 +621,41 @@ function qdIntro(force){
     master.connect(comp);comp.connect(lp);lp.connect(a.destination);
     lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(a.destination);
     const tone=(type,f,st,dur,peak,fil)=>{
+      if(skip(st,dur))return;
+      const s=Math.max(st,O),d=dur-(s-st);
       const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,T(st));
       g.gain.setValueAtTime(.0001,T(st));
-      g.gain.linearRampToValueAtTime(peak,T(st+Math.min(.045,dur*.2)));
-      g.gain.exponentialRampToValueAtTime(.0001,T(st+dur));
+      g.gain.linearRampToValueAtTime(peak,T(st+Math.min(.045,d*.2)));
+      g.gain.exponentialRampToValueAtTime(.0001,T(st+d));
       if(fil){const b=a.createBiquadFilter();b.type="lowpass";b.frequency.setValueAtTime(fil,T(st));
         o.connect(b);b.connect(g)}else o.connect(g);
-      g.connect(master);o.start(T(st));o.stop(T(st+dur+.05));return o;
+      g.connect(master);o.start(T(st));o.stop(T(st+d+.05));return o;
     };
     const sweep=(f0,f1,st,dur,peak,q)=>{
-      const ns=a.createBufferSource();ns.buffer=noiseBuf(a,dur);
+      if(skip(st,dur))return;
+      const s=Math.max(st,O),d=dur-(s-st);
+      const ns=a.createBufferSource();ns.buffer=noiseBuf(a,d);
       const b=a.createBiquadFilter();b.type=q?"bandpass":"lowpass";b.Q.value=q||.7;
-      b.frequency.setValueAtTime(f0,T(st));b.frequency.exponentialRampToValueAtTime(f1,T(st+dur));
+      b.frequency.setValueAtTime(f0,T(st));b.frequency.exponentialRampToValueAtTime(f1,T(st+d));
       const g=a.createGain();g.gain.setValueAtTime(.0001,T(st));
-      g.gain.linearRampToValueAtTime(peak,T(st+dur*.78));
-      g.gain.exponentialRampToValueAtTime(.0001,T(st+dur));
-      ns.connect(b);b.connect(g);g.connect(master);ns.start(T(st));ns.stop(T(st+dur));
+      g.gain.linearRampToValueAtTime(peak,T(st+d*.78));
+      g.gain.exponentialRampToValueAtTime(.0001,T(st+d));
+      ns.connect(b);b.connect(g);g.connect(master);ns.start(T(st));ns.stop(T(st+d));
     };
     const drop=(f0,f1,st,dur,peak)=>{
+      if(skip(st,dur))return;
+      const s=Math.max(st,O),d=dur-(s-st);
       const o=a.createOscillator(),g=a.createGain();o.type="sine";
-      o.frequency.setValueAtTime(f0,T(st));o.frequency.exponentialRampToValueAtTime(f1,T(st+dur));
+      o.frequency.setValueAtTime(f0,T(st));o.frequency.exponentialRampToValueAtTime(f1,T(st+d));
       g.gain.setValueAtTime(.0001,T(st));g.gain.linearRampToValueAtTime(peak,T(st+.015));
-      g.gain.exponentialRampToValueAtTime(.0001,T(st+dur));
-      o.connect(g);g.connect(master);o.start(T(st));o.stop(T(st+dur+.03));
+      g.gain.exponentialRampToValueAtTime(.0001,T(st+d));
+      o.connect(g);g.connect(master);o.start(T(st));o.stop(T(st+d+.03));
     };
-    // heartbeat + accelerating snare roll + riser
+    // 0.0-1.22 singularity: heartbeat + accelerating snare roll + riser -> big bang at 1.22
     [.04,.44,.84,1.08].forEach((t,k)=>drop(95-k*4,34,t,.3,.62));
     sweep(280,5600,0,1.22,.24,1.2);
     [.25,.5,.7,.86,.98,1.08,1.16].forEach((t,k)=>{
+      if(t<.09)return;
       const ns=a.createBufferSource();ns.buffer=noiseBuf(a,.09);
       const b=a.createBiquadFilter();b.type="highpass";b.frequency.value=1400;
       const g=a.createGain();g.gain.setValueAtTime(.0001,T(t));
@@ -655,42 +663,49 @@ function qdIntro(force){
       g.gain.exponentialRampToValueAtTime(.0001,T(t+.09));
       ns.connect(b);b.connect(g);g.connect(master);ns.start(T(t));ns.stop(T(t+.1));
     });
-    // BIG BANG impact at 1.22s
+    // 1.22 BIG BANG (matches 900-particle explosion + lens flare)
     drop(190,28,1.22,1.05,.95);
     sweep(4200,160,1.22,1.35,.52,0);
     [73.42,110,146.83,174.61,220].forEach((f,k)=>tone("sawtooth",f,1.22,2.3,.1,2200+k*260));
-    // driving ostinato + arpeggio
+    // 1.3-3.1 warp tunnel: driving ostinato + arpeggio
     for(let k=0;k<11;k++)drop(73.42,68,1.3+k*.175,.15,.28);
     [293.66,349.23,440,587.33,440,349.23].forEach((f,k)=>tone("triangle",f,1.32+k*.13,.42,.075,3200));
-    // crown forge chord build
+    // 2.85-4.2 crown forge: rising chords + shimmer
     [[2.85,[116.54,174.61,233.08,293.66]],[3.3,[130.81,196,261.63,329.63]],[3.75,[146.83,220,293.66,369.99]]].forEach(([st,ch])=>
       ch.forEach((f,k)=>tone(k%2?"triangle":"sawtooth",f,st,1.45,.085,2500)));
     sweep(700,7200,2.85,1.35,.16,1.1);
-    // triumphant D major title chord + bells
-    [146.83,220,293.66,369.99,440,587.33].forEach((f,k)=>tone(k<2?"triangle":"sine",f,3.25,3.7,.105/(1+k*.12),0));
-    [880,1108.73,1318.51,1760].forEach((f,k)=>tone("sine",f,3.52+k*.085,2.5,.06,0));
-    // transition whoosh
+    // 3.20 DEVANSHI reveal + 4.30 HAPPY NEW YEAR + 5.00 tagline
+    [146.83,220,293.66,369.99,440,587.33].forEach((f,k)=>tone(k<2?"triangle":"sine",f,3.2,3.75,.105/(1+k*.12),0));
+    [880,1108.73,1318.51,1760].forEach((f,k)=>tone("sine",f,3.48+k*.085,2.5,.06,0));
+    [1174.66,1760].forEach((f,k)=>tone("sine",f,4.3+k*.06,1.8,.065,0));
+    [1318.51,1975.53].forEach((f,k)=>tone("sine",f,5.0+k*.05,1.5,.045,0));
+    // 6.35 dissolve whoosh
     sweep(5200,240,6.35,.55,.18,0);
   };
-  const hidePrompt=()=>{prompt.style.display="none";sound.textContent="🔊 Sound On ✦";sound.style.borderColor="rgba(255,180,85,.6)"};
+  const offset=()=>Math.max(0,Math.min(6.7,(performance.now()-t0)/1000));
+  const hidePrompt=()=>{prompt.style.display="none";sound.textContent="♪ Music Synced ✦";sound.style.borderColor="rgba(255,180,85,.6)"};
   const startAudio=()=>{
-    if(scheduled)return;
+    if(done||scheduled)return;
     try{
       const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
       if(!introAC)introAC=new AC();
       const a=introAC;
+      const play=()=>{if(scheduled||a.state!=="running")return;scheduled=!0;score(a,a.currentTime+.02,offset());hidePrompt()};
       if(a.state!=="running"){
         prompt.style.display="block";
-        a.resume().then(()=>{if(a.state==="running"&&!scheduled){scheduled=!0;score(a,a.currentTime+.02);hidePrompt()}}).catch(()=>{});
+        a.resume().then(play).catch(()=>{});
         return;
       }
-      scheduled=!0;score(a,a.currentTime+.02);hidePrompt();
+      play();
     }catch(e){}
   };
   sound.onclick=startAudio;
   prompt.onclick=startAudio;
-  window.addEventListener("pointerdown",startAudio,{once:!0,passive:!0});
-  window.addEventListener("keydown",startAudio,{once:!0});
+  window.addEventListener("pointerdown",startAudio,{passive:!0});
+  window.addEventListener("touchstart",startAudio,{passive:!0});
+  window.addEventListener("keydown",startAudio);
+  document.addEventListener("visibilitychange",startAudio);
+  setTimeout(startAudio,350);
   startAudio();
   sound.onclick=startAudio;
 
